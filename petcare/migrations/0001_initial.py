@@ -12,7 +12,7 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.CreateModel(
-            name="Marca",
+            name="Especie",
             fields=[
                 (
                     "id",
@@ -27,7 +27,7 @@ class Migration(migrations.Migration):
             ],
         ),
         migrations.CreateModel(
-            name="Vehiculo",
+            name="PetCare",
             fields=[
                 (
                     "id",
@@ -44,11 +44,11 @@ class Migration(migrations.Migration):
                 ("color", models.CharField(blank=True, default="", max_length=60)),
                 ("creado_en", models.DateTimeField(auto_now_add=True)),
                 (
-                    "marca",
+                    "Especie",
                     models.ForeignKey(
                         on_delete=django.db.models.deletion.PROTECT,
                         related_name="petcare",
-                        to="petcare.marca",
+                        to="petcare.Especie",
                     ),
                 ),
             ],

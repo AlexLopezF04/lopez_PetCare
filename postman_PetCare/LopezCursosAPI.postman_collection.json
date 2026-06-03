@@ -1,0 +1,165 @@
+{
+	"info": {
+		"_postman_id": "fcba6aa8-ba6f-449d-b42d-3f89b51ad198",
+		"name": "LopezCursosAPI",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44935026",
+		"_collection_link": "https://alexander-6363412.postman.co/workspace/Alexander's-Workspace~c57230c4-6100-4367-8ba6-867675ffda04/collection/44935026-fcba6aa8-ba6f-449d-b42d-3f89b51ad198?action=share&source=collection_link&creator=44935026"
+	},
+	"item": [
+		{
+			"name": "POST",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\": \"instructor1\",\r\n    \"email\": \"instructor1@test.com\",\r\n    \"password\": \"clave1234\",\r\n    \"rol\": \"instructor\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/auth/registro/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"auth",
+						"registro",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "LOGIN",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"username\": \"admin\",\r\n    \"password\": \"admin\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/auth/login/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"auth",
+						"login",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CURSOS",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzgwMzc5MDYxLCJpYXQiOjE3ODAzNzU0NjEsImp0aSI6IjZiNTk5NWIzYjQxNDQ1YjI4ZjkwYmExOTRjOGQxN2JiIiwidXNlcl9pZCI6IjEifQ.0Yd3e101ZEVb4DQcZgMp1k4ueLbA3v12PeAOT8Ebxg0",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"titulo\": \"Python desde cero\",\r\n    \"descripcion\": \"Curso completo de Python\",\r\n    \"precio\": \"29.99\",\r\n    \"nivel\": \"basico\",\r\n    \"publicado\": true,\r\n    \"categoria_id\": 1\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/cursos/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"cursos",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CATEGORIAS",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzgwMzc5MDYxLCJpYXQiOjE3ODAzNzU0NjEsImp0aSI6IjZiNTk5NWIzYjQxNDQ1YjI4ZjkwYmExOTRjOGQxN2JiIiwidXNlcl9pZCI6IjEifQ.0Yd3e101ZEVb4DQcZgMp1k4ueLbA3v12PeAOT8Ebxg0",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Programación\",\r\n    \"slug\": \"programacion\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/categorias/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"categorias",
+						""
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

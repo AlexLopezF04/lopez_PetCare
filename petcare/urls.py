@@ -1,10 +1,10 @@
 from django.urls import path
 from rest_framework.routers import DefaultRouter
-from .views import MarcaViewSet, VehiculoViewSet
+from .views import EspecieViewSet, PetCareViewSet
 
 router = DefaultRouter()
-router.register(r"marcas", MarcaViewSet, basename="marcas")
-router.register(r"petcare", VehiculoViewSet, basename="petcare")
+router.register(r"especies", EspecieViewSet, basename="especies")
+router.register(r"petcare", PetCareViewSet, basename="petcare")
 
 urlpatterns = []
 urlpatterns += router.urls

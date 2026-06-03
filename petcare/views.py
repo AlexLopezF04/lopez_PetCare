@@ -2,25 +2,25 @@ from rest_framework import viewsets
 from rest_framework.permissions import AllowAny
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter, OrderingFilter
-from .models import Marca, Vehiculo
-from .serializers import MarcaSerializer, petcareerializer
+from .models import Especie, PetCare
+from .serializers import especieserializer, petcareerializer
 from .permissions import IsAdminOrReadOnly
 
-class MarcaViewSet(viewsets.ModelViewSet):
-    queryset = Marca.objects.all().order_by("id")
-    serializer_class = MarcaSerializer
+class EspecieViewSet(viewsets.ModelViewSet):
+    queryset = Especie.objects.all().order_by("id")
+    serializer_class = especieserializer
     permission_classes = [IsAdminOrReadOnly]
     filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
     search_fields = ["nombre"]
     ordering_fields = ["id", "nombre"]
 
-class VehiculoViewSet(viewsets.ModelViewSet):
-    queryset = Vehiculo.objects.select_related("marca").all().order_by("-id")
+class PetCareViewSet(viewsets.ModelViewSet):
+    queryset = PetCare.objects.select_related("Especie").all().order_by("-id")
     serializer_class = petcareerializer
     permission_classes = [IsAdminOrReadOnly]
     filter_backends = [DjangoFilterBackend, SearchFilter, OrderingFilter]
-    filterset_fields = ["marca"]
-    search_fields = ["modelo", "placa", "color", "marca__nombre"]
+    filterset_fields = ["Especie"]
+    search_fields = ["modelo", "placa", "color", "Especie__nombre"]
     ordering_fields = ["id", "anio", "modelo", "placa", "creado_en"]
 
     def get_queryset(self):

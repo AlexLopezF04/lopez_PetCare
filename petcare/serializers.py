@@ -1,14 +1,14 @@
 from rest_framework import serializers
-from .models import Marca, Vehiculo
+from .models import Especie, PetCare
 
-class MarcaSerializer(serializers.ModelSerializer):
+class especieserializer(serializers.ModelSerializer):
     class Meta:
-        model = Marca
+        model = Especie
         fields = ["id", "nombre"]
 
 class petcareerializer(serializers.ModelSerializer):
-    marca_nombre = serializers.CharField(source="marca.nombre", read_only=True)
+    Especie_nombre = serializers.CharField(source="Especie.nombre", read_only=True)
 
     class Meta:
-        model = Vehiculo
-        fields = ["id", "marca", "marca_nombre", "modelo", "anio", "placa", "color", "creado_en"]
+        model = PetCare
+        fields = ["id", "Especie", "Especie_nombre", "modelo", "anio", "placa", "color", "creado_en"]

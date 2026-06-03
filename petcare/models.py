@@ -1,13 +1,13 @@
 from django.db import models
 
-class Marca(models.Model):
+class Especie(models.Model):
     nombre = models.CharField(max_length=120, unique=True)
 
     def __str__(self):
         return self.nombre
 
-class Vehiculo(models.Model):
-    marca = models.ForeignKey(Marca, on_delete=models.PROTECT, related_name="petcare")
+class PetCare(models.Model):
+    Especie = models.ForeignKey(Especie, on_delete=models.PROTECT, related_name="petcare")
     modelo = models.CharField(max_length=120)
     anio = models.IntegerField()
     placa = models.CharField(max_length=20, unique=True)
@@ -15,4 +15,4 @@ class Vehiculo(models.Model):
     creado_en = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.marca.nombre} {self.modelo} ({self.placa})"
+        return f"{self.Especie.nombre} {self.modelo} ({self.placa})"
